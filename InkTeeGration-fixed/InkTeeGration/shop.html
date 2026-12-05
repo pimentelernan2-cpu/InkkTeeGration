@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop the blanks — InkTeeGration</title>
+  <meta name="description" content="Shop heavyweight tees, hoodies, caps and totes ready for your custom print.">
+  <link rel="stylesheet" href="css/style.css?v=52">
+  <link rel="icon" href="assets/inkteegration-logo.jpg?v=52">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/vendor/three/three.module.js",
+      "three/addons/": "./assets/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body data-page="shop">
+  <div data-site-header></div>
+
+  <div class="marquee marquee--orange">
+    <div class="marquee-track">
+      <span>Free shipping over ₱2,500</span><span>Printed to order in Manila</span><span>No minimums</span>
+      <span>Free shipping over ₱2,500</span><span>Printed to order in Manila</span><span>No minimums</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Shop</span></div>
+        <div class="page-head-top">
+          <div>
+            <span class="eyebrow" style="margin-bottom:18px">Catalog / SS26</span>
+            <h1>BLANKS WITH<br><span class="stroke">BANDWIDTH.</span></h1>
+          </div>
+          <p class="lede">Five garments chosen for how they take ink. Pick a color, load it into the studio, and make it say something. Blanks from ₱690. Prints are ₱150 per side; uploaded art is ₱50 per image.</p>
+        </div>
+
+        <div class="shop-toolbar">
+          <div class="filter-group" id="categoryFilters">
+            <button class="filter-chip active" data-cat="All">All</button>
+            <button class="filter-chip" data-cat="Tees">Tees</button>
+            <button class="filter-chip" data-cat="Hoodies">Hoodies</button>
+            <button class="filter-chip" data-cat="Headwear">Headwear</button>
+            <button class="filter-chip" data-cat="Bags">Bags</button>
+          </div>
+          <div class="toolbar-right">
+            <span class="result-count" id="resultCount">5 blanks</span>
+            <select class="select" id="sortSelect" style="width:auto;padding:7px 32px 7px 10px;font-size:9px;border-width:1.5px">
+              <option value="featured">Sort: Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="name">A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="shop-grid" id="shopGrid"></div>
+
+        <div class="quality-band" style="margin-top:60px;margin-bottom:10px">
+          <div class="quality-inner">
+            <div class="quality-item"><span class="mono">01</span><h4>Simple print pricing</h4><p>Every blank starts at ₱690. Add a front, back, or sleeve print for ₱150 per side. Uploaded art adds ₱50 per image.</p></div>
+            <div class="quality-item"><span class="mono">02</span><h4>No minimums</h4><p>Order one. Order forty. The price per piece drops at 5, 10, and 25.</p></div>
+            <div class="quality-item"><span class="mono">03</span><h4>Proof before print</h4><p>Our team reviews every file and flags low-resolution art before production.</p></div>
+            <div class="quality-item"><span class="mono">04</span><h4>Ships in 5–8 days</h4><p>Production starts once you approve the digital proof. Tracking is included.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/data.js?v=52"></script>
+  <script src="js/ui.js?v=52"></script>
+  <script src="js/shop.js?v=52"></script>
+</body>
+</html>

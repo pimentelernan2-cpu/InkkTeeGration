@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design studio — InkTeeGration</title>
+  <meta name="description" content="Design your custom garment in 2D and preview it in 3D. Front, back and sleeve editing with live pricing.">
+  <link rel="stylesheet" href="css/style.css?v=52">
+  <link rel="icon" href="assets/inkteegration-logo.jpg?v=52">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/vendor/three/three.module.js",
+      "three/addons/": "./assets/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body data-page="studio" class="studio-page">
+  <div data-site-header></div>
+
+  <div class="studio-shell">
+    <aside class="studio-panel studio-panel--left">
+      <div class="panel-scroll">
+        <div class="panel-section">
+          <div class="panel-label"><span>01 / Garment</span><span class="num" id="productPriceTag">₱690</span></div>
+          <div class="product-pick" id="productPick"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-label"><span>02 / Garment color</span><span class="num" id="colorCount">10</span></div>
+          <div class="color-grid" id="colorGrid"></div>
+          <div class="color-readout"><span class="dot" id="colorDot"></span><span id="colorName">Bone</span></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-label"><span>03 / Print view</span><span class="num" id="viewIndex">F / 1</span></div>
+          <div class="view-tabs" id="viewTabs"></div>
+          <p class="panel-note" id="viewNote">Front print. Drag artwork on the garment to reposition.</p>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-label"><span>04 / Add artwork</span><span class="num" id="layerTotal">0</span></div>
+          <div class="tool-buttons">
+            <button class="tool-btn" id="addTextBtn">+ Text</button>
+            <label class="tool-btn upload-label">+ Image<input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+            <button class="tool-btn full" id="centerBtn">Center artwork on garment</button>
+          </div>
+          <p class="panel-note">PNG, JPG, SVG or WEBP up to 8MB. Uploads are resized for the web.</p>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-label"><span>05 / Layers — this view</span><span class="num" id="layerCount">0</span></div>
+          <div class="layers" id="layers"></div>
+          <div id="editor"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-label"><span>Design name</span></div>
+          <input class="input" id="designName" maxlength="42" placeholder="Untitled design" style="padding:9px 10px;font-size:11px">
+          <p class="panel-note">Saved designs live in your account and can be reopened or downloaded.</p>
+        </div>
+      </div>
+    </aside>
+
+    <section class="studio-panel studio-panel--center">
+      <div class="studio-stage">
+        <div class="stage-top">
+          <span class="mono" id="viewLabel">FRONT VIEW · 2D</span>
+          <div class="stage-tools">
+            <button class="chip-btn" id="undoBtn" disabled title="Undo (Ctrl+Z)" aria-label="Undo last design change">↶ Undo</button>
+            <button class="chip-btn" id="redoBtn" disabled title="Redo (Ctrl+Shift+Z)" aria-label="Redo last design change">↷ Redo</button>
+            <button class="chip-btn active" id="mode2d">2D</button>
+            <button class="chip-btn" id="mode3d">3D preview</button>
+            <button class="chip-btn" id="resetView">Reset view</button>
+          </div>
+        </div>
+        <div class="canvas-area" id="canvasArea">
+          <span class="preview-badge hidden" id="previewBadge">360° garment preview</span>
+          <div class="model-viewer" id="modelViewer" aria-hidden="true">
+            <div class="model-loading"><span>Loading 3D garment</span><span class="model-loading-bar"><i></i></span></div>
+          </div>
+          <div class="mockup-holder" id="mockupHolder">
+            <div class="mockup-3d" id="mockup3d" aria-hidden="true">
+              <div class="garment-face" data-face="front"></div>
+              <div class="garment-face" data-face="back"></div>
+              <div class="garment-face" data-face="left"></div>
+              <div class="garment-face" data-face="right"></div>
+            </div>
+            <div class="mockup-inner" id="mockupInner">
+              <div id="mockupSvg"></div>
+              <div class="print-area" id="printArea">
+                <div class="print-inner" id="printInner"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-hint" id="stageHint">Drag artwork to move · click an item to edit</div>
+        <div class="stage-bottom">
+          <span class="layer-count" id="stageMeta">0 items · front</span>
+          <div class="stage-tools">
+            <button class="chip-btn" id="clearView">Clear view</button>
+            <button class="chip-btn" id="saveDesignBtn">Save design</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="studio-panel studio-panel--right">
+      <div class="panel-scroll">
+        <div class="price-block">
+          <div class="panel-label"><span>Live price</span><span class="num">PHP</span></div>
+          <div class="price-main"><span class="amount" id="priceTotal">₱690.00</span><span class="per" id="pricePer">1 piece</span></div>
+          <div class="price-breakdown" id="priceBreakdown"></div>
+        </div>
+
+        <div class="option-block">
+          <div class="panel-label"><span>Size</span><span class="num" id="sizeHint">Unisex</span></div>
+          <div class="size-row" id="sizeRow"></div>
+        </div>
+
+        <div class="option-block">
+          <div class="panel-label"><span>Quantity</span><span class="num" id="qtyHint">5+ saves 5%</span></div>
+          <div class="qty-row">
+            <span class="mono" style="color:var(--muted)">Pieces</span>
+            <div class="qty-stepper"><button id="qtyMinus" aria-label="Decrease quantity">−</button><span class="qty-val" id="qtyVal">1</span><button id="qtyPlus" aria-label="Increase quantity">+</button></div>
+          </div>
+          <div class="discount-line" id="discountLine">Add 5 pieces to unlock 5% off. Free shipping over ₱2,500.</div>
+        </div>
+
+        <div class="buy-actions">
+          <button class="btn btn--accent btn--block" id="addToCart">Add to cart →</button>
+          <button class="btn btn--ghost btn--block" id="downloadBtn">Download design</button>
+          <button class="btn btn--ghost btn--block" id="openCartBtn">View cart</button>
+          <div class="meta-row"><span>Free shipping ₱2,500+</span><span id="saveState">New design</span></div>
+        </div>
+
+        <div class="panel-section" style="border-top:2px solid var(--ink)">
+          <div class="panel-label"><span>Print specs</span></div>
+          <p class="panel-note" id="printSpecs">Front / back max print 14 × 16 in. Sleeves max 4 × 4 in. Water-based inks. 48-hour proof review.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div data-site-footer></div>
+
+  <script src="js/data.js?v=52"></script>
+  <script src="js/ui.js?v=52"></script>
+  <script src="js/studio.js?v=52"></script>
+</body>
+</html>

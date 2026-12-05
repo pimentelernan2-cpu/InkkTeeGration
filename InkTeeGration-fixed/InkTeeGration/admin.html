@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio control room — InkTeeGration</title>
+  <meta name="description" content="Studio control room for orders, design reviews, production, inventory, catalog, payments, reports, notifications, and settings.">
+  <link rel="stylesheet" href="css/style.css?v=52">
+  <link rel="icon" href="assets/inkteegration-logo.jpg?v=52">
+</head>
+<body data-page="admin">
+  <div data-site-header></div>
+
+  <section class="admin-hero" id="adminHero">
+    <div class="wrap">
+      <div>
+        <span class="mono">Studio OS / Internal</span>
+        <h1>CONTROL <span>ROOM.</span></h1>
+      </div>
+      <div class="admin-hero-right" id="adminHeroActions"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="admin-stat-grid" id="adminStats"></div>
+  </div>
+
+  <main class="wrap" id="adminShell" style="padding-bottom:60px">
+    <div id="adminTabs"></div>
+    <div id="adminPanel"></div>
+  </main>
+
+  <div class="wrap hidden" id="adminGate"></div>
+
+  <div data-site-footer></div>
+
+  <div class="overlay" id="adminOrderOverlay">
+    <div class="modal modal--wide">
+      <div class="modal-head"><div><h3>Order detail</h3><div class="mono" id="adminOrderSub">—</div></div><button class="modal-close" id="adminOrderClose">✕</button></div>
+      <div id="adminOrderBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="adminProductOverlay">
+    <div class="modal modal--wide">
+      <div class="modal-head"><div><h3>Product editor</h3><div class="mono" id="adminProductSub">—</div></div><button class="modal-close" id="adminProductClose">✕</button></div>
+      <div id="adminProductBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="adminDesignOverlay">
+    <div class="modal modal--wide">
+      <div class="modal-head"><div><h3>Design review</h3><div class="mono" id="adminDesignSub">—</div></div><button class="modal-close" id="adminDesignClose">✕</button></div>
+      <div id="adminDesignBody"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js?v=52"></script>
+  <script src="js/ui.js?v=52"></script>
+  <script src="js/admin.js?v=52"></script>
+</body>
+</html>

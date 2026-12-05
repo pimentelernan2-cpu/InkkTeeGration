@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your account — InkTeeGration</title>
+  <meta name="description" content="Track orders, manage saved designs, download receipts, and read studio notifications.">
+  <link rel="stylesheet" href="css/style.css?v=52">
+  <link rel="icon" href="assets/inkteegration-logo.jpg?v=52">
+</head>
+<body data-page="account">
+  <div data-site-header></div>
+
+  <section class="account-hero">
+    <div class="wrap">
+      <div>
+        <span class="mono">Account / Your desk</span>
+        <h1 id="accountTitle">YOUR <span>DESK.</span></h1>
+        <p id="accountWelcome">Orders, saved designs, and studio updates — all in one place.</p>
+      </div>
+      <div id="accountActions" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stat-grid" id="accountStats"></div>
+  </div>
+
+  <main class="wrap account-body">
+    <div id="accountTabs"></div>
+    <div id="accountPanel"></div>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/data.js?v=52"></script>
+  <script src="js/ui.js?v=52"></script>
+  <script src="js/account.js?v=52"></script>
+</body>
+</html>
